@@ -1,304 +1,402 @@
-# Power Laws Expert Advisor (EA) Series
+# 📊 Power Laws Expert Advisor - Research Suite
 
-A comprehensive collection of MetaTrader 5 Expert Advisors and indicators based on power law distributions, criticality theory, and extreme value analysis for advanced algorithmic trading.
+![Version](https://img.shields.io/badge/version-0.5.1-blue.svg)
+![Python](https://img.shields.io/badge/python-3.8%2B-green.svg)
+![Status](https://img.shields.io/badge/status-research--only-orange.svg)
+![License](https://img.shields.io/badge/license-MIT-lightgrey.svg)
 
-## 📋 Overview
+> ⚠️ **RESEARCH ONLY — NOT SUITABLE FOR LIVE TRADING**
 
-This repository contains multiple MQL5 trading systems that leverage mathematical concepts from complexity science, statistical physics, and extreme value theory to identify high-probability trading opportunities in financial markets.
-
-### Key Concepts
-
-- **Power Laws**: Mathematical relationships where one quantity varies as a power of another, commonly found in financial market distributions
-- **Criticality Theory**: Analysis of systems approaching critical phase transitions, applicable to market regime changes
-- **St. Petersburg Paradox**: A probability theory paradox used to model extreme value scenarios in trading
-- **Self-Organized Criticality**: Framework for understanding how markets naturally evolve toward critical states
-
-## 🚀 Expert Advisors & Indicators
-
-### 1. **PowerLaws EA** (`powerlaws.mq5`)
-The main power law-based trading system that analyzes price distributions to identify fat-tailed events and trading opportunities.
-
-**Features:**
-- Power law exponent (alpha) calculation
-- Fat-tail event detection
-- Regime change identification
-- Adaptive position sizing based on distribution characteristics
-
-### 2. **Power Law Criticality EA** (`PowerLawCriticalityEA.mq5`)
-Advanced EA combining power law analysis with criticality theory to detect market phase transitions.
-
-**Features:**
-- Self-organized criticality detection
-- Cascade probability calculation
-- Imbalance acceleration tracking
-- Volatility compression analysis
-- Multi-component criticality scoring
-- Visual dashboard with real-time metrics
-- Automated signal generation with arrows
-
-**Key Indicators:**
-- **Alpha (α)**: Power law exponent (lower values indicate fatter tails)
-- **Criticality Score**: Combined measure of market stress
-- **Cascade Probability**: Likelihood of large price movements
-- **Imbalance Acceleration**: Rate of change in buy/sell pressure
-
-### 3. **Power Law Criticality Indicator** (`PowerLawCriticality.mq5`)
-Standalone indicator version for manual trading and analysis.
-
-### 4. **Power Laws of Extremes EA** (`powerlawsofextremes.mq5`)
-Specialized EA focusing on extreme value theory and tail risk analysis.
-
-**Features:**
-- Extreme value distribution fitting
-- Tail risk quantification
-- Black swan event detection
-- Risk-adjusted position sizing
-
-### 5. **St. Petersburg Paradox EA** (`StPetersburgParadox.mq5`)
-Trading system based on the St. Petersburg paradox, designed for optimal bet sizing in scenarios with unlimited upside potential.
-
-**Features:**
-- Kelly criterion implementation
-- Utility-based position sizing
-- Expected value optimization
-- Risk of ruin calculations
-
-### 6. **PowerEA Fixed** (`PowerEA_Fixed.mq5`)
-Refined and optimized version of the base power law EA with bug fixes and performance improvements.
-
-## 📊 How It Works
-
-### Power Law Analysis
-The systems calculate the power law exponent (α) from price change distributions:
-
-```
-P(x) ∝ x^(-α)
-```
-
-Where:
-- **α > 3**: Normal market conditions (thin tails)
-- **α = 2-3**: Moderate fat tails (increased risk)
-- **α < 2**: Extreme fat tails (high probability of large moves)
-
-### Criticality Detection
-The criticality EA combines multiple signals:
-
-1. **Volatility Compression**: Bollinger Band width percentile
-2. **Imbalance Acceleration**: Rate of change in order flow
-3. **Alpha Deviation**: Distance from normal distribution (α = 3)
-
-**Criticality Score** = (Compression × 0.4) + (|Acceleration| × 0.3) + (Alpha Deviation × 0.3)
-
-### Signal Generation
-Signals are generated when:
-- Criticality score exceeds threshold (default: 0.7)
-- Cascade probability is high (default: > 0.6)
-- Clear directional bias exists in imbalance
-
-## ⚙️ Installation
-
-1. **Download Files**: Clone or download this repository
-2. **Copy to MT5**: 
-   - Copy `.mq5` files to `MQL5/Experts/` or `MQL5/Indicators/`
-   - Copy `.ex5` files (compiled) to the same directories
-3. **Compile** (if needed): Open in MetaEditor and compile
-4. **Attach to Chart**: Drag and drop onto your desired chart
-
-## 🔧 Configuration
-
-### Power Law Criticality EA Parameters
-
-```mql5
-// Analysis Parameters
-input int    InpLookbackPeriod = 100;        // Lookback for alpha calculation
-input int    InpImbalancePeriod = 20;        // Period for imbalance calculation
-input int    InpBBPeriod = 20;               // Bollinger Bands period
-input double InpBBDeviation = 2.0;           // Bollinger Bands deviation
-
-// Signal Parameters
-input double InpCascadeThreshold = 0.6;      // Minimum cascade probability
-input double InpCriticalityThreshold = 0.7;  // Minimum criticality score
-
-// Display Options
-input bool   InpShowDashboard = true;        // Show information dashboard
-input bool   InpShowSignalArrows = true;     // Show signal arrows on chart
-input bool   InpShowAlerts = true;           // Enable alert notifications
-```
-
-### Recommended Settings by Timeframe
-
-| Timeframe | Lookback | Imbalance Period | BB Period |
-|-----------|----------|------------------|-----------|
-| M15       | 50       | 10               | 20        |
-| H1        | 100      | 20               | 20        |
-| H4        | 200      | 30               | 30        |
-| D1        | 500      | 50               | 50        |
-
-## 📈 Trading Strategy
-
-### Entry Signals
-
-**Bullish Setup:**
-- Criticality score > threshold
-- Cascade probability > threshold
-- Buy imbalance > 0.6
-- Positive imbalance acceleration
-
-**Bearish Setup:**
-- Criticality score > threshold
-- Cascade probability > threshold
-- Buy imbalance < 0.4
-- Negative imbalance acceleration
-
-### Risk Management
-
-The system provides adaptive risk multipliers:
-
-```
-Risk Multiplier = (3.0 - α) / 0.5
-```
-
-- **α = 3.0**: 1.0× (normal risk)
-- **α = 2.5**: 2.0× (increased position size)
-- **α = 2.0**: 3.0× (maximum position size)
-
-### Take Profit Optimization
-
-```
-TP Multiplier = 1.0 + (Cascade Probability - 0.5) × 4.0
-```
-
-Higher cascade probability suggests larger potential moves, warranting wider take profit targets.
-
-## 📚 Theoretical Background
-
-### Power Laws in Finance
-Financial markets exhibit power law distributions in:
-- Price returns (especially in tails)
-- Trading volumes
-- Volatility clustering
-- Drawdown magnitudes
-
-### Self-Organized Criticality
-Markets naturally evolve toward critical states where:
-- Small events can trigger large cascades
-- System becomes highly sensitive to perturbations
-- Predictability increases near critical points
-
-### Applications
-- **Regime Detection**: Identify transitions between normal and critical states
-- **Risk Management**: Adjust position sizing based on tail risk
-- **Timing**: Enter trades when cascade probability is elevated
-- **Exit Strategy**: Scale out as criticality decreases
-
-## 🔬 Backtesting & Optimization
-
-### Recommended Approach
-1. **In-Sample Period**: Use 70% of historical data for optimization
-2. **Out-of-Sample**: Validate on remaining 30%
-3. **Walk-Forward**: Regular re-optimization (quarterly)
-4. **Monte Carlo**: Test robustness with randomized data
-
-### Key Metrics to Monitor
-- **Sharpe Ratio**: Risk-adjusted returns
-- **Maximum Drawdown**: Worst peak-to-trough decline
-- **Profit Factor**: Gross profit / gross loss
-- **Win Rate**: Percentage of profitable trades
-- **Average Win/Loss Ratio**: Size of wins vs. losses
-
-## ⚠️ Risk Disclaimer
-
-**IMPORTANT**: These Expert Advisors are provided for educational and research purposes only.
-
-- Past performance does not guarantee future results
-- Trading involves substantial risk of loss
-- Only trade with capital you can afford to lose
-- Test thoroughly on demo accounts before live trading
-- Power law analysis can fail during unprecedented market events
-- Always use appropriate risk management and position sizing
-
-## 🛠️ Development & Customization
-
-### Extending the EAs
-
-The code is modular and can be extended:
-
-```mql5
-// Example: Add custom criticality component
-double CalculateCustomComponent(int currentBar) {
-    // Your custom logic here
-    return customScore;
-}
-
-// Integrate into criticality calculation
-double CalculateCriticality(...) {
-    double customScore = CalculateCustomComponent(currentBar);
-    return (compressionScore * 0.3) + 
-           (accelScore * 0.3) + 
-           (alphaDev * 0.2) + 
-           (customScore * 0.2);
-}
-```
-
-### Export Functions
-
-The Criticality EA exports functions for use by other EAs:
-
-```mql5
-double PLC_GetAlpha();              // Current alpha value
-double PLC_GetCriticality();        // Current criticality score
-double PLC_GetCascadeProb();        // Current cascade probability
-int    PLC_GetCascadeDirection();   // Direction: +1 bull, -1 bear, 0 neutral
-string PLC_GetRegime();             // Current market regime
-string PLC_GetSignal();             // Current signal status
-double PLC_GetRiskMultiplier();     // Recommended risk adjustment
-double PLC_GetTPMultiplier();       // Recommended TP adjustment
-```
-
-## 📞 Support & Contributing
-
-### Issues
-If you encounter bugs or have feature requests, please open an issue on GitHub.
-
-### Contributing
-Contributions are welcome! Please:
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes with clear commit messages
-4. Submit a pull request
-
-### Code Style
-- Follow MQL5 naming conventions
-- Comment complex algorithms
-- Include input parameter descriptions
-- Test thoroughly before submitting
-
-## 📄 License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## 🙏 Acknowledgments
-
-- Concepts based on research in econophysics and complexity science
-- Inspired by the work of Benoit Mandelbrot on fractal geometry in markets
-- Built on the MetaTrader 5 platform by MetaQuotes
-
-## 📖 Further Reading
-
-### Academic Papers
-- Mandelbrot, B. (1963). "The Variation of Certain Speculative Prices"
-- Bak, P., Tang, C., & Wiesenfeld, K. (1987). "Self-organized criticality"
-- Gabaix, X. et al. (2003). "A theory of power-law distributions in financial market fluctuations"
-
-### Books
-- "The (Mis)Behavior of Markets" by Benoit Mandelbrot
-- "How Nature Works: The Science of Self-Organized Criticality" by Per Bak
-- "Quantitative Trading" by Ernest Chan
+A collection of Python research tools for exploring power law distributions, extreme value theory, and market criticality detection.
 
 ---
 
-**Version**: 1.0.0  
-**Last Updated**: November 2025  
-**MQL5 Build**: Compatible with MT5 build 3000+
+## 📁 Project Structure
 
-For questions or support, please open an issue on GitHub or contact the repository maintainer.
+```
+Expert-Advisor-v0.5.1/
+├── 📂 powerlaw_criticality/
+│   ├── powerlaw_criticality.py    # Market criticality detector
+│   └── README.md                   # Module documentation
+├── 📂 powerlaw_extremes/
+│   ├── powerlaw_extremes.py       # EVT & Hurst analysis
+│   └── README.md                   # Module documentation
+├── 📂 st_petersburg/
+│   ├── st_petersburg_research.py  # St. Petersburg simulation
+│   └── README.md                   # Module documentation
+├── README.md                       # This file
+├── SECURITY.md                     # Vulnerability audit
+├── CHANGELOG.md                    # Version history
+├── VERSION                         # Current version (0.5.1)
+├── version.py                      # Python version module
+└── requirements.txt                # Dependencies
+```
+
+---
+
+## 📋 Table of Contents
+
+- [Overview](#overview)
+- [Project Structure](#project-structure)
+- [Modules](#modules)
+- [Installation](#installation)
+- [Usage](#usage)
+- [Version History](#version-history)
+- [Security Vulnerabilities & Required Fixes](#security-vulnerabilities--required-fixes)
+- [Mathematical Background](#mathematical-background)
+- [Disclaimer](#disclaimer)
+
+---
+
+## Overview
+
+This research suite implements statistical analysis frameworks for studying:
+
+| Module | Location | Focus Area | Key Algorithm |
+|--------|----------|-----------|---------------|
+| Criticality | `powerlaw_criticality/` | Market regime detection | Hill Estimator + State Machine |
+| Extremes | `powerlaw_extremes/` | Extreme event analysis | EVT, Hurst Exponent, Hawkes Process |
+| St. Petersburg | `st_petersburg/` | Infinite variance games | Monte Carlo Wealth Simulation |
+
+---
+
+## Modules
+
+### 1. 🎯 Power Law Criticality (`powerlaw_criticality.py`)
+
+**Purpose**: Detects market "criticality states" where the distribution of returns becomes fat-tailed (power law), indicating potential phase transitions.
+
+**Key Features**:
+- Hill Estimator for tail index (α) calculation
+- Volatility compression detection via Bollinger Band percentile
+- Directional Tick Bias as order flow proxy
+- Deterministic regime state machine
+
+**Market States**:
+| State | Condition | Interpretation |
+|-------|-----------|----------------|
+| `NORMAL` | α > 3.0 | Thin tails, stable market |
+| `COMPRESSED` | Low BB width percentile | Consolidation, possible breakout |
+| `UNSTABLE` | 2.5 < α < 3.0 or high imbalance | Transition zone |
+| `CRITICAL` | α < 2.5 | Fat tails, fragile market |
+| `CHAOTIC` | α < 2.0 | Infinite variance territory |
+
+**Output**: `powerlaw_criticality_results.png`
+
+---
+
+### 2. 📈 Power Law Extremes (`powerlaw_extremes.py`)
+
+**Purpose**: Applies Extreme Value Theory (EVT) and long-memory analysis to understand tail risk and event clustering.
+
+**Key Features**:
+- **Hurst Exponent (R/S Analysis)**: Detects persistence/mean-reversion
+  - H = 0.5: Random walk
+  - H > 0.5: Trending/persistent
+  - H < 0.5: Mean-reverting
+- **Hill Estimator with Bootstrap**: Confidence intervals for α estimation
+- **Hawkes Process Proxy**: Measures "cascade probability" (event clustering)
+
+**Output**: `powerlaw_extremes_results.png`
+
+---
+
+### 3. 🎰 St. Petersburg Research (`st_petersburg_research.py`)
+
+**Purpose**: Monte Carlo exploration of the St. Petersburg Paradox — a game with infinite expected value but finite practical utility.
+
+**Game Rules**:
+- Flip a fair coin until Tails appears
+- Payoff = 2^k where k = number of Heads
+- Expected Value = ∞ (mathematically)
+
+**Research Insights**:
+- Demonstrates ergodicity breaking (time-average ≠ ensemble-average)
+- Tests various betting strategies under infinite variance
+- Validates Kelly Criterion logic for ruin probability
+
+**Output**: `st_petersburg_results.png`
+
+---
+
+## Installation
+
+### Requirements
+
+```bash
+pip install numpy pandas scipy matplotlib
+```
+
+### Python Version
+- Python 3.8+ recommended
+
+### Dependencies
+
+| Package | Version | Purpose |
+|---------|---------|---------|
+| `numpy` | ≥1.20 | Numerical computation |
+| `pandas` | ≥1.3 | Data manipulation |
+| `scipy` | ≥1.7 | Statistical functions |
+| `matplotlib` | ≥3.4 | Visualization |
+
+---
+
+## Usage
+
+### Run Individual Modules
+
+```bash
+# Criticality Analysis
+python powerlaw_criticality/powerlaw_criticality.py
+
+# EVT & Hurst Research  
+python powerlaw_extremes/powerlaw_extremes.py
+
+# St. Petersburg Simulation
+python st_petersburg/st_petersburg_research.py
+```
+
+### Check Version
+
+```bash
+python version.py
+# Output: Power Laws Research Suite v0.5.1
+```
+
+### Example Output
+
+```
+---------------------------------------------------------
+   POWER LAW CRITICALITY DETECTOR (RESEARCH PROTOTYPE)   
+---------------------------------------------------------
+2026-01-08 20:00:00 [INFO] Initializing Power Law Criticality Research...
+2026-01-08 20:00:00 [INFO] Generating synthetic data (N=5000)...
+2026-01-08 20:00:01 [INFO] Starting Rolling Analysis...
+2026-01-08 20:00:05 [INFO] Analysis Complete. Generating Report...
+```
+
+---
+
+## 🏷️ Version History
+
+See [CHANGELOG.md](CHANGELOG.md) for full version history.
+
+### Current: v0.5.1 (2026-01-08)
+
+**Added:**
+- Comprehensive documentation for all modules
+- SECURITY.md vulnerability audit
+- Reorganized project into module subfolders
+- Version tracking infrastructure
+
+---
+
+## 🔴 Security Vulnerabilities & Required Fixes
+
+### HIGH SEVERITY
+
+#### 1. **Hardcoded Random Seeds** (Reproducibility Risk)
+**Location**: All three files  
+**Issue**: Fixed seeds (`RANDOM_SEED = 42, 99, 123`) make analysis non-random and results predictable.
+
+```python
+# VULNERABLE
+RANDOM_SEED = 42
+np.random.seed(RANDOM_SEED)
+
+# FIX: Make seed configurable or use secure randomness for production
+import secrets
+RANDOM_SEED = int(os.environ.get('RANDOM_SEED', secrets.randbelow(2**32)))
+```
+
+---
+
+#### 2. **Division by Zero Vulnerabilities**
+**Location**: `powerlaw_criticality.py:211`, `powerlaw_extremes.py:130-132`  
+**Issue**: Potential division by zero in imbalance calculation and R/S analysis.
+
+```python
+# VULNERABLE (powerlaw_criticality.py)
+imbalance = (buy_vol_s - sell_vol_s) / total_vol.replace(0, 1)
+
+# FIX: Use proper guarding with np.errstate
+with np.errstate(divide='ignore', invalid='ignore'):
+    imbalance = np.where(total_vol > 0, (buy_vol_s - sell_vol_s) / total_vol, 0)
+```
+
+---
+
+#### 3. **Unbounded Memory Allocation**
+**Location**: `powerlaw_criticality.py:256`, `powerlaw_extremes.py:249`  
+**Issue**: Results lists grow without bound; could cause OOM with large datasets.
+
+```python
+# VULNERABLE
+results = []  # Unbounded list growth
+
+# FIX: Pre-allocate or use streaming/chunked processing
+max_results = len(df) - start_idx
+results = [None] * max_results
+```
+
+---
+
+### MEDIUM SEVERITY
+
+#### 4. **Floating Point Overflow Risk**
+**Location**: `st_petersburg_research.py:88`  
+**Issue**: `np.power(2.0, heads)` can overflow for large `heads` values.
+
+```python
+# VULNERABLE
+payoffs = np.power(2.0, heads)  # 2^1000 = overflow
+
+# FIX: Cap maximum heads or use log-space computation
+MAX_HEADS = 50  # 2^50 ≈ 1 quadrillion
+heads = np.minimum(heads, MAX_HEADS)
+payoffs = np.power(2.0, heads)
+```
+
+---
+
+#### 5. **Unvalidated User Inputs**
+**Location**: All configuration blocks  
+**Issue**: No validation on configuration constants; negative lookbacks or zero thresholds crash silently.
+
+```python
+# FIX: Add validation
+def validate_config():
+    assert LOOKBACK_ALPHA > MIN_TAIL_SIZE, "LOOKBACK_ALPHA must exceed MIN_TAIL_SIZE"
+    assert 0 < TAIL_PERCENTILE < 1, "TAIL_PERCENTILE must be in (0,1)"
+    assert ALPHA_CHAOTIC < ALPHA_CRITICAL < ALPHA_STABLE, "Alpha thresholds must be ordered"
+```
+
+---
+
+#### 6. **File Path Hardcoding**
+**Location**: All `plt.savefig()` calls  
+**Issue**: Hardcoded output paths prevent multi-run analysis and may fail on read-only systems.
+
+```python
+# VULNERABLE
+plt.savefig('powerlaw_criticality_results.png')
+
+# FIX: Use configurable output directory
+import os
+OUTPUT_DIR = os.environ.get('OUTPUT_DIR', '.')
+plt.savefig(os.path.join(OUTPUT_DIR, 'powerlaw_criticality_results.png'))
+```
+
+---
+
+### LOW SEVERITY
+
+#### 7. **Silent NaN Propagation**
+**Location**: `powerlaw_criticality.py:219-220`  
+**Issue**: When Hill estimator returns NaN, regime defaults to NORMAL which may mask data quality issues.
+
+```python
+# VULNERABLE
+if np.isnan(alpha):
+    return MarketState.NORMAL  # Silent default
+
+# FIX: Add explicit UNKNOWN state or log warning
+if np.isnan(alpha):
+    logger.warning(f"Insufficient data for Alpha calculation at bar {timestamp}")
+    return MarketState.UNKNOWN
+```
+
+---
+
+#### 8. **Missing Dependency Version Pins**
+**Issue**: No `requirements.txt` or version pins could lead to compatibility issues.
+
+**FIX**: Create `requirements.txt`:
+```
+numpy>=1.20,<2.0
+pandas>=1.3,<3.0
+scipy>=1.7,<2.0
+matplotlib>=3.4,<4.0
+```
+
+---
+
+#### 9. **No Logging Rotation**
+**Location**: All logging configuration  
+**Issue**: StreamHandler only; no file logging or rotation for debugging.
+
+```python
+# FIX: Add rotating file handler
+from logging.handlers import RotatingFileHandler
+
+file_handler = RotatingFileHandler(
+    'research.log', maxBytes=5*1024*1024, backupCount=3
+)
+logging.getLogger().addHandler(file_handler)
+```
+
+---
+
+#### 10. **Potential Index Out of Bounds**
+**Location**: `st_petersburg_research.py:137`  
+**Issue**: `np.argmax(path==0)` returns 0 for all-zeros or when 0 appears first, which is ambiguous.
+
+```python
+# VULNERABLE
+ruin_step = np.argmax(path==0) if 0 in path else 'None'
+
+# FIX: Handle the edge case explicitly
+zero_indices = np.where(path == 0)[0]
+ruin_step = zero_indices[0] if len(zero_indices) > 0 else None
+```
+
+---
+
+## Mathematical Background
+
+### Hill Estimator
+
+The Hill Estimator calculates the tail index α from order statistics:
+
+$$\hat{\alpha}_{Hill} = \frac{1}{\frac{1}{k} \sum_{i=1}^{k} \log\left(\frac{X_{(i)}}{X_{(k+1)}}\right)}$$
+
+Where $X_{(i)}$ is the i-th largest observation.
+
+### Hurst Exponent (R/S Analysis)
+
+$$E\left[\frac{R(n)}{S(n)}\right] \sim n^H$$
+
+Where R is the range of cumulative deviations and S is standard deviation.
+
+### St. Petersburg Expected Value
+
+$$E[X] = \sum_{k=1}^{\infty} \frac{1}{2^k} \cdot 2^k = \sum_{k=1}^{\infty} 1 = \infty$$
+
+---
+
+## Disclaimer
+
+⚠️ **THIS SOFTWARE IS FOR EDUCATIONAL AND RESEARCH PURPOSES ONLY**
+
+- Not financial advice
+- Not suitable for live trading
+- No warranty of any kind
+- Authors are not liable for any losses
+
+---
+
+## License
+
+MIT License - See LICENSE file for details.
+
+---
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Submit a pull request with tests
+
+---
+
+*Last Updated: January 2026*
